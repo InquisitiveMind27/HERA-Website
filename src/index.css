@@ -1,0 +1,70 @@
+
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color: #302633;
+  background: #faf8f5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: #302633;
+  background: #faf8f5;
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: #e4d4eb;
+  color: #59354e;
+}
+
+/* Accessible accent foreground on educational pages. */
+body:has(main) .text-\[\#986681\] {
+  color: #80516d;
+}
+
+/* Preserve the original accent inside dark research surfaces. */
+.bg-\[\#171522\] .text-\[\#986681\],
+.bg-\[\#302633\] .text-\[\#986681\] {
+  color: #c6a9c8;
+}
+
+/* Readable secondary text on light educational surfaces. */
+.text-\[\#806d7c\] {
+  color: #6e5b6b;
+}
+
+/* Keep secondary labels readable on dark research cards. */
+.bg-\[\#211e2d\] .text-\[\#80758f\] {
+  color: #a99db8;
+}
+.bg-\[\#211e2d\] .text-\[\#91899e\] {
+  color: #b5acc2;
+}
+
+/* IVF journey stage labels: retain the button's foreground color. */
+#journey button[aria-pressed] p.text-xs.opacity-70 {
+  opacity: 1;
+}

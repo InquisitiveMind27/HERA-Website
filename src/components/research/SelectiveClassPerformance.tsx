@@ -1,0 +1,14 @@
+import { useState } from 'react'
+import { classResults, matrix } from '../../data/uncertaintyData'
+
+// Choose black or white using the actual composited cell background.
+function cellTextColor(alpha: number): string {
+  const base = [33, 30, 45]
+  const tint = [131, 197, 185]
+  const channels = base.map((v, i) => (v * (1 - alpha) + tint[i] * alpha) / 255)
+  const linear = channels.map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+  const luminance = 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+  return luminance > Math.sqrt(0.0525) - 0.05 ? '#000000' : '#ffffff'
+}
+
+export default function SelectiveClassPerformance(){const [percent,setPercent]=useState(false);const [cell,setCell]=useState([0,0]);return <article className="rounded-2xl border border-white/10 bg-[#211e2d] p-6"><h3 className="text-xl">Class-specific coverage and accuracy</h3>{classResults.map(c=><div key={c.true_class} className="mt-5"><div className="flex justify-between text-sm"><span>Class {c.true_class}</span><span>{c.retained}/{c.total} retained ({(c.class_coverage*100).toFixed(2)}%)</span></div><div className="my-2 h-3 overflow-hidden rounded bg-[#e7bb78]/40"><div className="h-full bg-[#83c5b9]" style={{width:`${c.class_coverage*100}%`}}/></div>{[{l:'Baseline',v:c.baseline_accuracy,color:'#b9a5d8'},{l:'Selective',v:c.selective_accuracy,color:'#83c5b9'}].map(b=><div key={b.l} className="flex items-center gap-2 text-xs"><span className="w-16">{b.l}</span><div className="h-2 flex-1 rounded bg-white/5"><div className="h-full rounded" style={{width:`${b.v*100}%`,background:b.color}}/></div><span className="w-16 text-right">{(b.v*100).toFixed(2)}%</span></div>)}</div>)}<p className="mt-5 text-sm text-[#e7bb78]">Class 4 accuracy decreased from 49.09% to 33.33%; only 15 images were retained.</p><h4 className="mt-8 text-lg">Selective confusion matrix</h4><button className="my-3 rounded border border-white/20 px-3 py-2 text-sm" onClick={()=>setPercent(!percent)}>{percent?'Show counts':'Show row percentages'}</button><p className="text-sm text-[#b8b1c4]">Rows: reference class · columns: predicted class</p><div className="mt-3 grid grid-cols-6 gap-1 text-center text-xs"><span/>{matrix.map((_,i)=><span key={i}>{i+1}</span>)}{matrix.map((r,i)=><div key={i} className="contents"><span className="self-center">{i+1}</span>{r.map((n,j)=><button key={j} aria-label={`Reference ${i+1}, predicted ${j+1}, count ${n}`} onClick={()=>setCell([i,j])} className="rounded p-2" style={{background:`rgba(131,197,185,${.08+.65*(percent?n/r.reduce((a,b)=>a+b,0):n/61)})`,color:cellTextColor(.08+.65*(percent?n/r.reduce((a,b)=>a+b,0):n/61)),outline:cell[0]===i&&cell[1]===j?'2px solid #e7bb78':undefined}}>{percent?(n/r.reduce((a,b)=>a+b,0)*100).toFixed(1)+'%':n}</button>)}</div>)}</div><p className="mt-4 text-sm text-[#b8b1c4]">Reference {cell[0]+1}, predicted {cell[1]+1}: {matrix[cell[0]][cell[1]]} retained images.</p></article>}

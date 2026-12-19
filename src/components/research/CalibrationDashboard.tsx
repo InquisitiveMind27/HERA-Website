@@ -1,0 +1,7 @@
+import { useState } from 'react'
+import type { CalibrationMode } from '../../data/calibrationData'
+import CalibrationMetrics from './CalibrationMetrics'
+import ReliabilityDiagram from './ReliabilityDiagram'
+import ConfidenceDistribution from './ConfidenceDistribution'
+import CalibrationInterpretation from './CalibrationInterpretation'
+export default function CalibrationDashboard(){const [mode,setMode]=useState<CalibrationMode>('both');return <section id="calibration" className="scroll-mt-28"><p className="mb-3 text-xs font-semibold uppercase tracking-widest text-[#b9a5d8]">06 / Confidence calibration</p><h2 className="text-3xl font-semibold text-white">How reliable is HERA's confidence?</h2><p className="mt-3 max-w-3xl leading-relaxed text-[#b8b1c4]">Compare original and temperature-scaled probabilities on the complete held-out test set of 366 images, before uncertainty-based deferral.</p><div className="mt-8"><CalibrationMetrics/></div><div className="mt-6 flex flex-wrap gap-2">{(['before','after','both'] as const).map(m=><button key={m} type="button" aria-pressed={mode===m} onClick={()=>setMode(m)} className={`rounded-lg px-4 py-2 text-sm ${mode===m?'bg-[#b9a5d8] text-[#171522]':'bg-white/5 text-[#b8b1c4]'}`}>{m==='both'?'Compare':m==='before'?'Before calibration':'After calibration'}</button>)}</div><div className="mt-5 grid items-start gap-6 xl:grid-cols-2"><ReliabilityDiagram mode={mode}/><ConfidenceDistribution mode={mode}/></div><div className="mt-6"><CalibrationInterpretation/></div></section>}
