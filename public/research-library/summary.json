@@ -1,0 +1,11 @@
+{
+  "project": "HERA",
+  "modelVersion": "HERA Frozen Primary Model",
+  "datasetSplit": "validation",
+  "exampleCount": 25,
+  "retainedCount": 11,
+  "deferredCount": 14,
+  "correctCount": 11,
+  "researchUseOnly": true,
+  "representativePerformanceEvaluation": false
+}

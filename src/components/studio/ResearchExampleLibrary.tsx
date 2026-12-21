@@ -93,7 +93,7 @@ export default function ResearchExampleLibrary({
         </div>
 
         <span className="rounded-full border border-[#83c5b9]/20 bg-[#83c5b9]/10 px-4 py-2 text-xs text-[#83c5b9]">
-          Private research library
+          Precomputed research library
         </span>
 
       </div>
@@ -123,8 +123,7 @@ export default function ResearchExampleLibrary({
           </p>
 
           <p className="mt-2 text-sm text-[#b8b1c4]">
-            Make sure the local HERA FastAPI
-            server is running.
+            Please retry loading the research examples.
           </p>
 
           <button
@@ -132,7 +131,7 @@ export default function ResearchExampleLibrary({
             className="mt-4 flex items-center gap-2 rounded-xl bg-[#b9a5d8] px-4 py-2 text-sm font-medium text-[#171522]"
           >
             <RefreshCw size={15} />
-            Retry connection
+            Reload library
           </button>
 
         </div>

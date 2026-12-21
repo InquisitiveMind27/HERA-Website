@@ -1,0 +1,8 @@
+{
+  "status": "healthy",
+  "researchLibraryLoaded": true,
+  "exampleCount": 25,
+  "modelVersion": "HERA Frozen Primary Model",
+  "liveInferenceEnabled": false,
+  "patientUploadsEnabled": false
+}

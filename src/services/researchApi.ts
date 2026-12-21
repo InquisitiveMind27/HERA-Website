@@ -1,4 +1,3 @@
-
 import type {
   ResearchExample,
   ResearchLibrarySummary,
@@ -7,42 +6,34 @@ import type {
 } from '../types/research'
 
 const API_BASE = 'http://127.0.0.1:8000'
+const PUBLIC_BASE = '/research-library'
 
-function verifyLocalEnvironment() {
+export function isLocalResearchEnvironment() {
   const hostname = window.location.hostname
 
-  if (
-    hostname !== 'localhost' &&
-    hostname !== '127.0.0.1'
-  ) {
-    throw new Error(
-      'Private research examples are available only in local development.'
-    )
-  }
+  return (
+    hostname === 'localhost' ||
+    hostname === '127.0.0.1'
+  )
 }
 
 async function request<T>(
-  endpoint: string,
+  url: string,
   signal?: AbortSignal
 ): Promise<T> {
-  verifyLocalEnvironment()
-
-  const response = await fetch(
-    `${API_BASE}${endpoint}`,
-    {
-      method: 'GET',
-      cache: 'no-store',
-      credentials: 'omit',
-      signal,
-      headers: {
-        Accept: 'application/json',
-      },
-    }
-  )
+  const response = await fetch(url, {
+    method: 'GET',
+    cache: 'no-store',
+    credentials: 'omit',
+    signal,
+    headers: {
+      Accept: 'application/json',
+    },
+  })
 
   if (!response.ok) {
     throw new Error(
-      `Research API request failed: ${response.status}`
+      `Research library request failed: ${response.status}`
     )
   }
 
@@ -53,7 +44,9 @@ export function getResearchHealth(
   signal?: AbortSignal
 ) {
   return request<ResearchAPIHealth>(
-    '/api/health',
+    isLocalResearchEnvironment()
+      ? `${API_BASE}/api/health`
+      : `${PUBLIC_BASE}/health.json`,
     signal
   )
 }
@@ -62,7 +55,9 @@ export function getResearchSummary(
   signal?: AbortSignal
 ) {
   return request<ResearchLibrarySummary>(
-    '/api/research/summary',
+    isLocalResearchEnvironment()
+      ? `${API_BASE}/api/research/summary`
+      : `${PUBLIC_BASE}/summary.json`,
     signal
   )
 }
@@ -71,37 +66,69 @@ export function getResearchExamples(
   signal?: AbortSignal
 ) {
   return request<ResearchExample[]>(
-    '/api/research/examples',
+    isLocalResearchEnvironment()
+      ? `${API_BASE}/api/research/examples`
+      : `${PUBLIC_BASE}/examples.json`,
     signal
   )
 }
 
-export function getResearchExample(
+export async function getResearchExample(
   id: string,
   signal?: AbortSignal
 ) {
-  return request<ResearchExample>(
-    `/api/research/examples/${encodeURIComponent(id)}`,
-    signal
+  if (isLocalResearchEnvironment()) {
+    return request<ResearchExample>(
+      `${API_BASE}/api/research/examples/${encodeURIComponent(id)}`,
+      signal
+    )
+  }
+
+  const examples = await getResearchExamples(signal)
+
+  const example = examples.find(
+    (item) => item.id === id
   )
+
+  if (!example) {
+    throw new Error('Research example not found.')
+  }
+
+  return example
 }
 
-export function getExamplesByClass(
+export async function getExamplesByClass(
   grade: MorphologyClass,
   signal?: AbortSignal
 ) {
-  return request<ResearchExample[]>(
-    `/api/research/classes/${grade}`,
-    signal
+  if (isLocalResearchEnvironment()) {
+    return request<ResearchExample[]>(
+      `${API_BASE}/api/research/classes/${grade}`,
+      signal
+    )
+  }
+
+  const examples = await getResearchExamples(signal)
+
+  return examples.filter(
+    (item) => item.prediction.referenceClass === grade
   )
 }
 
-export function getExamplesByDecision(
+export async function getExamplesByDecision(
   decision: 'accepted' | 'deferred',
   signal?: AbortSignal
 ) {
-  return request<ResearchExample[]>(
-    `/api/research/decisions/${decision}`,
-    signal
+  if (isLocalResearchEnvironment()) {
+    return request<ResearchExample[]>(
+      `${API_BASE}/api/research/decisions/${decision}`,
+      signal
+    )
+  }
+
+  const examples = await getResearchExamples(signal)
+
+  return examples.filter(
+    (item) => item.prediction.reviewStatus === decision
   )
 }

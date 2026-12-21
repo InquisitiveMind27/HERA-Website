@@ -1,0 +1,902 @@
+[
+  {
+    "id": "sample_000",
+    "title": "Research Example 01",
+    "description": "Saved experimental morphology classification and explainability example.",
+    "thumbnail": "/research-library/images/sample_000/original.png",
+    "prediction": {
+      "id": "sample_000",
+      "source": "saved-research-example",
+      "modelVersion": "HERA Frozen Primary Model",
+      "originalImage": "/research-library/images/sample_000/original.png",
+      "regionalImage": "/research-library/images/sample_000/regional_input.png",
+      "localizedImage": "/research-library/images/sample_000/localized.png",
+      "localization": {
+        "x": 13.80952380952381,
+        "y": 0.0,
+        "width": 86.19047619047619,
+        "height": 99.52380952380952
+      },
+      "predictedClass": 4,
+      "referenceClass": 1,
+      "reviewStatus": "deferred",
+      "correct": false,
+      "datasetSplit": "validation",
+      "explainability": {
+        "method": "Signed occlusion sensitivity",
+        "globalHeatmap": "/research-library/images/sample_000/global_heatmap.png",
+        "regionalHeatmap": "/research-library/images/sample_000/regional_heatmap.png",
+        "globalOverlay": "/research-library/images/sample_000/global_overlay.png",
+        "regionalOverlay": "/research-library/images/sample_000/regional_overlay.png",
+        "comparison": "/research-library/images/sample_000/comparison.png",
+        "sharedColorLimit": 0.42023974657058716,
+        "globalMeanAbsoluteSensitivity": 0.08946075488109978,
+        "regionalMeanAbsoluteSensitivity": 0.08493158601376476
+      }
+    }
+  },
+  {
+    "id": "sample_001",
+    "title": "Research Example 02",
+    "description": "Saved experimental morphology classification and explainability example.",
+    "thumbnail": "/research-library/images/sample_001/original.png",
+    "prediction": {
+      "id": "sample_001",
+      "source": "saved-research-example",
+      "modelVersion": "HERA Frozen Primary Model",
+      "originalImage": "/research-library/images/sample_001/original.png",
+      "regionalImage": "/research-library/images/sample_001/regional_input.png",
+      "localizedImage": "/research-library/images/sample_001/localized.png",
+      "localization": {
+        "x": 18.571428571428573,
+        "y": 0.0,
+        "width": 81.42857142857143,
+        "height": 78.57142857142857
+      },
+      "predictedClass": 2,
+      "referenceClass": 1,
+      "reviewStatus": "accepted",
+      "correct": false,
+      "datasetSplit": "validation",
+      "explainability": {
+        "method": "Signed occlusion sensitivity",
+        "globalHeatmap": "/research-library/images/sample_001/global_heatmap.png",
+        "regionalHeatmap": "/research-library/images/sample_001/regional_heatmap.png",
+        "globalOverlay": "/research-library/images/sample_001/global_overlay.png",
+        "regionalOverlay": "/research-library/images/sample_001/regional_overlay.png",
+        "comparison": "/research-library/images/sample_001/comparison.png",
+        "sharedColorLimit": 0.39634886384010315,
+        "globalMeanAbsoluteSensitivity": 0.04341624160202182,
+        "regionalMeanAbsoluteSensitivity": 0.12792886656766034
+      }
+    }
+  },
+  {
+    "id": "sample_002",
+    "title": "Research Example 03",
+    "description": "Saved experimental morphology classification and explainability example.",
+    "thumbnail": "/research-library/images/sample_002/original.png",
+    "prediction": {
+      "id": "sample_002",
+      "source": "saved-research-example",
+      "modelVersion": "HERA Frozen Primary Model",
+      "originalImage": "/research-library/images/sample_002/original.png",
+      "regionalImage": "/research-library/images/sample_002/regional_input.png",
+      "localizedImage": "/research-library/images/sample_002/localized.png",
+      "localization": {
+        "x": 0.0,
+        "y": 13.80952380952381,
+        "width": 82.38095238095238,
+        "height": 86.19047619047619
+      },
+      "predictedClass": 1,
+      "referenceClass": 1,
+      "reviewStatus": "accepted",
+      "correct": true,
+      "datasetSplit": "validation",
+      "explainability": {
+        "method": "Signed occlusion sensitivity",
+        "globalHeatmap": "/research-library/images/sample_002/global_heatmap.png",
+        "regionalHeatmap": "/research-library/images/sample_002/regional_heatmap.png",
+        "globalOverlay": "/research-library/images/sample_002/global_overlay.png",
+        "regionalOverlay": "/research-library/images/sample_002/regional_overlay.png",
+        "comparison": "/research-library/images/sample_002/comparison.png",
+        "sharedColorLimit": 0.16970115900039673,
+        "globalMeanAbsoluteSensitivity": 0.03276235807915123,
+        "regionalMeanAbsoluteSensitivity": 0.05728824375843515
+      }
+    }
+  },
+  {
+    "id": "sample_003",
+    "title": "Research Example 04",
+    "description": "Saved experimental morphology classification and explainability example.",
+    "thumbnail": "/research-library/images/sample_003/original.png",
+    "prediction": {
+      "id": "sample_003",
+      "source": "saved-research-example",
+      "modelVersion": "HERA Frozen Primary Model",
+      "originalImage": "/research-library/images/sample_003/original.png",
+      "regionalImage": "/research-library/images/sample_003/regional_input.png",
+      "localizedImage": "/research-library/images/sample_003/localized.png",
+      "localization": {
+        "x": 7.6190476190476195,
+        "y": 10.0,
+        "width": 92.38095238095238,
+        "height": 90.0
+      },
+      "predictedClass": 2,
+      "referenceClass": 1,
+      "reviewStatus": "accepted",
+      "correct": false,
+      "datasetSplit": "validation",
+      "explainability": {
+        "method": "Signed occlusion sensitivity",
+        "globalHeatmap": "/research-library/images/sample_003/global_heatmap.png",
+        "regionalHeatmap": "/research-library/images/sample_003/regional_heatmap.png",
+        "globalOverlay": "/research-library/images/sample_003/global_overlay.png",
+        "regionalOverlay": "/research-library/images/sample_003/regional_overlay.png",
+        "comparison": "/research-library/images/sample_003/comparison.png",
+        "sharedColorLimit": 0.36311042308807373,
+        "globalMeanAbsoluteSensitivity": 0.048022168783509005,
+        "regionalMeanAbsoluteSensitivity": 0.08471925009270104
+      }
+    }
+  },
+  {
+    "id": "sample_004",
+    "title": "Research Example 05",
+    "description": "Saved experimental morphology classification and explainability example.",
+    "thumbnail": "/research-library/images/sample_004/original.png",
+    "prediction": {
+      "id": "sample_004",
+      "source": "saved-research-example",
+      "modelVersion": "HERA Frozen Primary Model",
+      "originalImage": "/research-library/images/sample_004/original.png",
+      "regionalImage": "/research-library/images/sample_004/regional_input.png",
+      "localizedImage": "/research-library/images/sample_004/localized.png",
+      "localization": {
+        "x": 0.0,
+        "y": 10.0,
+        "width": 87.14285714285714,
+        "height": 83.33333333333334
+      },
+      "predictedClass": 2,
+      "referenceClass": 1,
+      "reviewStatus": "deferred",
+      "correct": false,
+      "datasetSplit": "validation",
+      "explainability": {
+        "method": "Signed occlusion sensitivity",
+        "globalHeatmap": "/research-library/images/sample_004/global_heatmap.png",
+        "regionalHeatmap": "/research-library/images/sample_004/regional_heatmap.png",
+        "globalOverlay": "/research-library/images/sample_004/global_overlay.png",
+        "regionalOverlay": "/research-library/images/sample_004/regional_overlay.png",
+        "comparison": "/research-library/images/sample_004/comparison.png",
+        "sharedColorLimit": 0.45571010559797287,
+        "globalMeanAbsoluteSensitivity": 0.09468418272326187,
+        "regionalMeanAbsoluteSensitivity": 0.07411541493267429
+      }
+    }
+  },
+  {
+    "id": "sample_005",
+    "title": "Research Example 06",
+    "description": "Saved experimental morphology classification and explainability example.",
+    "thumbnail": "/research-library/images/sample_005/original.png",
+    "prediction": {
+      "id": "sample_005",
+      "source": "saved-research-example",
+      "modelVersion": "HERA Frozen Primary Model",
+      "originalImage": "/research-library/images/sample_005/original.png",
+      "regionalImage": "/research-library/images/sample_005/regional_input.png",
+      "localizedImage": "/research-library/images/sample_005/localized.png",
+      "localization": {
+        "x": 17.61904761904762,
+        "y": 0.0,
+        "width": 82.38095238095238,
+        "height": 78.57142857142857
+      },
+      "predictedClass": 3,
+      "referenceClass": 2,
+      "reviewStatus": "deferred",
+      "correct": false,
+      "datasetSplit": "validation",
+      "explainability": {
+        "method": "Signed occlusion sensitivity",
+        "globalHeatmap": "/research-library/images/sample_005/global_heatmap.png",
+        "regionalHeatmap": "/research-library/images/sample_005/regional_heatmap.png",
+        "globalOverlay": "/research-library/images/sample_005/global_overlay.png",
+        "regionalOverlay": "/research-library/images/sample_005/regional_overlay.png",
+        "comparison": "/research-library/images/sample_005/comparison.png",
+        "sharedColorLimit": 0.2179652750492096,
+        "globalMeanAbsoluteSensitivity": 0.043291292628463436,
+        "regionalMeanAbsoluteSensitivity": 0.07915728204712576
+      }
+    }
+  },
+  {
+    "id": "sample_006",
+    "title": "Research Example 07",
+    "description": "Saved experimental morphology classification and explainability example.",
+    "thumbnail": "/research-library/images/sample_006/original.png",
+    "prediction": {
+      "id": "sample_006",
+      "source": "saved-research-example",
+      "modelVersion": "HERA Frozen Primary Model",
+      "originalImage": "/research-library/images/sample_006/original.png",
+      "regionalImage": "/research-library/images/sample_006/regional_input.png",
+      "localizedImage": "/research-library/images/sample_006/localized.png",
+      "localization": {
+        "x": 1.9047619047619049,
+        "y": 24.285714285714285,
+        "width": 81.42857142857143,
+        "height": 75.71428571428571
+      },
+      "predictedClass": 1,
+      "referenceClass": 2,
+      "reviewStatus": "accepted",
+      "correct": false,
+      "datasetSplit": "validation",
+      "explainability": {
+        "method": "Signed occlusion sensitivity",
+        "globalHeatmap": "/research-library/images/sample_006/global_heatmap.png",
+        "regionalHeatmap": "/research-library/images/sample_006/regional_heatmap.png",
+        "globalOverlay": "/research-library/images/sample_006/global_overlay.png",
+        "regionalOverlay": "/research-library/images/sample_006/regional_overlay.png",
+        "comparison": "/research-library/images/sample_006/comparison.png",
+        "sharedColorLimit": 0.2316824197769165,
+        "globalMeanAbsoluteSensitivity": 0.029843968700389474,
+        "regionalMeanAbsoluteSensitivity": 0.08448229121918581
+      }
+    }
+  },
+  {
+    "id": "sample_007",
+    "title": "Research Example 08",
+    "description": "Saved experimental morphology classification and explainability example.",
+    "thumbnail": "/research-library/images/sample_007/original.png",
+    "prediction": {
+      "id": "sample_007",
+      "source": "saved-research-example",
+      "modelVersion": "HERA Frozen Primary Model",
+      "originalImage": "/research-library/images/sample_007/original.png",
+      "regionalImage": "/research-library/images/sample_007/regional_input.png",
+      "localizedImage": "/research-library/images/sample_007/localized.png",
+      "localization": {
+        "x": 11.904761904761903,
+        "y": 4.761904761904762,
+        "width": 88.09523809523809,
+        "height": 91.42857142857143
+      },
+      "predictedClass": 2,
+      "referenceClass": 2,
+      "reviewStatus": "accepted",
+      "correct": true,
+      "datasetSplit": "validation",
+      "explainability": {
+        "method": "Signed occlusion sensitivity",
+        "globalHeatmap": "/research-library/images/sample_007/global_heatmap.png",
+        "regionalHeatmap": "/research-library/images/sample_007/regional_heatmap.png",
+        "globalOverlay": "/research-library/images/sample_007/global_overlay.png",
+        "regionalOverlay": "/research-library/images/sample_007/regional_overlay.png",
+        "comparison": "/research-library/images/sample_007/comparison.png",
+        "sharedColorLimit": 0.3350057005882263,
+        "globalMeanAbsoluteSensitivity": 0.07038715922710848,
+        "regionalMeanAbsoluteSensitivity": 0.05400663948788935
+      }
+    }
+  },
+  {
+    "id": "sample_008",
+    "title": "Research Example 09",
+    "description": "Saved experimental morphology classification and explainability example.",
+    "thumbnail": "/research-library/images/sample_008/original.png",
+    "prediction": {
+      "id": "sample_008",
+      "source": "saved-research-example",
+      "modelVersion": "HERA Frozen Primary Model",
+      "originalImage": "/research-library/images/sample_008/original.png",
+      "regionalImage": "/research-library/images/sample_008/regional_input.png",
+      "localizedImage": "/research-library/images/sample_008/localized.png",
+      "localization": {
+        "x": 16.19047619047619,
+        "y": 23.809523809523807,
+        "width": 83.80952380952381,
+        "height": 76.19047619047619
+      },
+      "predictedClass": 2,
+      "referenceClass": 2,
+      "reviewStatus": "accepted",
+      "correct": true,
+      "datasetSplit": "validation",
+      "explainability": {
+        "method": "Signed occlusion sensitivity",
+        "globalHeatmap": "/research-library/images/sample_008/global_heatmap.png",
+        "regionalHeatmap": "/research-library/images/sample_008/regional_heatmap.png",
+        "globalOverlay": "/research-library/images/sample_008/global_overlay.png",
+        "regionalOverlay": "/research-library/images/sample_008/regional_overlay.png",
+        "comparison": "/research-library/images/sample_008/comparison.png",
+        "sharedColorLimit": 0.35069411993026733,
+        "globalMeanAbsoluteSensitivity": 0.044155318822179525,
+        "regionalMeanAbsoluteSensitivity": 0.03995581913967522
+      }
+    }
+  },
+  {
+    "id": "sample_009",
+    "title": "Research Example 10",
+    "description": "Saved experimental morphology classification and explainability example.",
+    "thumbnail": "/research-library/images/sample_009/original.png",
+    "prediction": {
+      "id": "sample_009",
+      "source": "saved-research-example",
+      "modelVersion": "HERA Frozen Primary Model",
+      "originalImage": "/research-library/images/sample_009/original.png",
+      "regionalImage": "/research-library/images/sample_009/regional_input.png",
+      "localizedImage": "/research-library/images/sample_009/localized.png",
+      "localization": {
+        "x": 13.80952380952381,
+        "y": 16.19047619047619,
+        "width": 86.19047619047619,
+        "height": 80.0
+      },
+      "predictedClass": 3,
+      "referenceClass": 2,
+      "reviewStatus": "deferred",
+      "correct": false,
+      "datasetSplit": "validation",
+      "explainability": {
+        "method": "Signed occlusion sensitivity",
+        "globalHeatmap": "/research-library/images/sample_009/global_heatmap.png",
+        "regionalHeatmap": "/research-library/images/sample_009/regional_heatmap.png",
+        "globalOverlay": "/research-library/images/sample_009/global_overlay.png",
+        "regionalOverlay": "/research-library/images/sample_009/regional_overlay.png",
+        "comparison": "/research-library/images/sample_009/comparison.png",
+        "sharedColorLimit": 0.3150912821292877,
+        "globalMeanAbsoluteSensitivity": 0.049827978166998646,
+        "regionalMeanAbsoluteSensitivity": 0.11786383603300367
+      }
+    }
+  },
+  {
+    "id": "sample_010",
+    "title": "Research Example 11",
+    "description": "Saved experimental morphology classification and explainability example.",
+    "thumbnail": "/research-library/images/sample_010/original.png",
+    "prediction": {
+      "id": "sample_010",
+      "source": "saved-research-example",
+      "modelVersion": "HERA Frozen Primary Model",
+      "originalImage": "/research-library/images/sample_010/original.png",
+      "regionalImage": "/research-library/images/sample_010/regional_input.png",
+      "localizedImage": "/research-library/images/sample_010/localized.png",
+      "localization": {
+        "x": 9.523809523809524,
+        "y": 1.4285714285714286,
+        "width": 90.47619047619048,
+        "height": 81.42857142857143
+      },
+      "predictedClass": 2,
+      "referenceClass": 3,
+      "reviewStatus": "deferred",
+      "correct": false,
+      "datasetSplit": "validation",
+      "explainability": {
+        "method": "Signed occlusion sensitivity",
+        "globalHeatmap": "/research-library/images/sample_010/global_heatmap.png",
+        "regionalHeatmap": "/research-library/images/sample_010/regional_heatmap.png",
+        "globalOverlay": "/research-library/images/sample_010/global_overlay.png",
+        "regionalOverlay": "/research-library/images/sample_010/regional_overlay.png",
+        "comparison": "/research-library/images/sample_010/comparison.png",
+        "sharedColorLimit": 0.2984658479690552,
+        "globalMeanAbsoluteSensitivity": 0.08090322707988779,
+        "regionalMeanAbsoluteSensitivity": 0.12740859404510382
+      }
+    }
+  },
+  {
+    "id": "sample_011",
+    "title": "Research Example 12",
+    "description": "Saved experimental morphology classification and explainability example.",
+    "thumbnail": "/research-library/images/sample_011/original.png",
+    "prediction": {
+      "id": "sample_011",
+      "source": "saved-research-example",
+      "modelVersion": "HERA Frozen Primary Model",
+      "originalImage": "/research-library/images/sample_011/original.png",
+      "regionalImage": "/research-library/images/sample_011/regional_input.png",
+      "localizedImage": "/research-library/images/sample_011/localized.png",
+      "localization": {
+        "x": 0.4761904761904762,
+        "y": 20.952380952380953,
+        "width": 94.28571428571428,
+        "height": 79.04761904761905
+      },
+      "predictedClass": 4,
+      "referenceClass": 3,
+      "reviewStatus": "accepted",
+      "correct": false,
+      "datasetSplit": "validation",
+      "explainability": {
+        "method": "Signed occlusion sensitivity",
+        "globalHeatmap": "/research-library/images/sample_011/global_heatmap.png",
+        "regionalHeatmap": "/research-library/images/sample_011/regional_heatmap.png",
+        "globalOverlay": "/research-library/images/sample_011/global_overlay.png",
+        "regionalOverlay": "/research-library/images/sample_011/regional_overlay.png",
+        "comparison": "/research-library/images/sample_011/comparison.png",
+        "sharedColorLimit": 0.42243361473083496,
+        "globalMeanAbsoluteSensitivity": 0.13617897216154604,
+        "regionalMeanAbsoluteSensitivity": 0.20078237111471137
+      }
+    }
+  },
+  {
+    "id": "sample_012",
+    "title": "Research Example 13",
+    "description": "Saved experimental morphology classification and explainability example.",
+    "thumbnail": "/research-library/images/sample_012/original.png",
+    "prediction": {
+      "id": "sample_012",
+      "source": "saved-research-example",
+      "modelVersion": "HERA Frozen Primary Model",
+      "originalImage": "/research-library/images/sample_012/original.png",
+      "regionalImage": "/research-library/images/sample_012/regional_input.png",
+      "localizedImage": "/research-library/images/sample_012/localized.png",
+      "localization": {
+        "x": 0.0,
+        "y": 21.904761904761905,
+        "width": 76.66666666666667,
+        "height": 78.0952380952381
+      },
+      "predictedClass": 3,
+      "referenceClass": 3,
+      "reviewStatus": "deferred",
+      "correct": true,
+      "datasetSplit": "validation",
+      "explainability": {
+        "method": "Signed occlusion sensitivity",
+        "globalHeatmap": "/research-library/images/sample_012/global_heatmap.png",
+        "regionalHeatmap": "/research-library/images/sample_012/regional_heatmap.png",
+        "globalOverlay": "/research-library/images/sample_012/global_overlay.png",
+        "regionalOverlay": "/research-library/images/sample_012/regional_overlay.png",
+        "comparison": "/research-library/images/sample_012/comparison.png",
+        "sharedColorLimit": 0.3404001146554947,
+        "globalMeanAbsoluteSensitivity": 0.11904703316335775,
+        "regionalMeanAbsoluteSensitivity": 0.1498264811780988
+      }
+    }
+  },
+  {
+    "id": "sample_013",
+    "title": "Research Example 14",
+    "description": "Saved experimental morphology classification and explainability example.",
+    "thumbnail": "/research-library/images/sample_013/original.png",
+    "prediction": {
+      "id": "sample_013",
+      "source": "saved-research-example",
+      "modelVersion": "HERA Frozen Primary Model",
+      "originalImage": "/research-library/images/sample_013/original.png",
+      "regionalImage": "/research-library/images/sample_013/regional_input.png",
+      "localizedImage": "/research-library/images/sample_013/localized.png",
+      "localization": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 76.19047619047619,
+        "height": 77.61904761904762
+      },
+      "predictedClass": 3,
+      "referenceClass": 3,
+      "reviewStatus": "deferred",
+      "correct": true,
+      "datasetSplit": "validation",
+      "explainability": {
+        "method": "Signed occlusion sensitivity",
+        "globalHeatmap": "/research-library/images/sample_013/global_heatmap.png",
+        "regionalHeatmap": "/research-library/images/sample_013/regional_heatmap.png",
+        "globalOverlay": "/research-library/images/sample_013/global_overlay.png",
+        "regionalOverlay": "/research-library/images/sample_013/regional_overlay.png",
+        "comparison": "/research-library/images/sample_013/comparison.png",
+        "sharedColorLimit": 0.3610292077064514,
+        "globalMeanAbsoluteSensitivity": 0.13865672796964645,
+        "regionalMeanAbsoluteSensitivity": 0.11383025401404925
+      }
+    }
+  },
+  {
+    "id": "sample_014",
+    "title": "Research Example 15",
+    "description": "Saved experimental morphology classification and explainability example.",
+    "thumbnail": "/research-library/images/sample_014/original.png",
+    "prediction": {
+      "id": "sample_014",
+      "source": "saved-research-example",
+      "modelVersion": "HERA Frozen Primary Model",
+      "originalImage": "/research-library/images/sample_014/original.png",
+      "regionalImage": "/research-library/images/sample_014/regional_input.png",
+      "localizedImage": "/research-library/images/sample_014/localized.png",
+      "localization": {
+        "x": 17.61904761904762,
+        "y": 0.9523809523809524,
+        "width": 82.38095238095238,
+        "height": 99.04761904761905
+      },
+      "predictedClass": 3,
+      "referenceClass": 3,
+      "reviewStatus": "deferred",
+      "correct": true,
+      "datasetSplit": "validation",
+      "explainability": {
+        "method": "Signed occlusion sensitivity",
+        "globalHeatmap": "/research-library/images/sample_014/global_heatmap.png",
+        "regionalHeatmap": "/research-library/images/sample_014/regional_heatmap.png",
+        "globalOverlay": "/research-library/images/sample_014/global_overlay.png",
+        "regionalOverlay": "/research-library/images/sample_014/regional_overlay.png",
+        "comparison": "/research-library/images/sample_014/comparison.png",
+        "sharedColorLimit": 0.2855495512485504,
+        "globalMeanAbsoluteSensitivity": 0.06832087891442436,
+        "regionalMeanAbsoluteSensitivity": 0.06245436656231783
+      }
+    }
+  },
+  {
+    "id": "sample_015",
+    "title": "Research Example 16",
+    "description": "Saved experimental morphology classification and explainability example.",
+    "thumbnail": "/research-library/images/sample_015/original.png",
+    "prediction": {
+      "id": "sample_015",
+      "source": "saved-research-example",
+      "modelVersion": "HERA Frozen Primary Model",
+      "originalImage": "/research-library/images/sample_015/original.png",
+      "regionalImage": "/research-library/images/sample_015/regional_input.png",
+      "localizedImage": "/research-library/images/sample_015/localized.png",
+      "localization": {
+        "x": 12.857142857142856,
+        "y": 10.0,
+        "width": 84.28571428571429,
+        "height": 82.85714285714286
+      },
+      "predictedClass": 5,
+      "referenceClass": 4,
+      "reviewStatus": "deferred",
+      "correct": false,
+      "datasetSplit": "validation",
+      "explainability": {
+        "method": "Signed occlusion sensitivity",
+        "globalHeatmap": "/research-library/images/sample_015/global_heatmap.png",
+        "regionalHeatmap": "/research-library/images/sample_015/regional_heatmap.png",
+        "globalOverlay": "/research-library/images/sample_015/global_overlay.png",
+        "regionalOverlay": "/research-library/images/sample_015/regional_overlay.png",
+        "comparison": "/research-library/images/sample_015/comparison.png",
+        "sharedColorLimit": 0.46824049949645996,
+        "globalMeanAbsoluteSensitivity": 0.1749240707377998,
+        "regionalMeanAbsoluteSensitivity": 0.08371291355210908
+      }
+    }
+  },
+  {
+    "id": "sample_016",
+    "title": "Research Example 17",
+    "description": "Saved experimental morphology classification and explainability example.",
+    "thumbnail": "/research-library/images/sample_016/original.png",
+    "prediction": {
+      "id": "sample_016",
+      "source": "saved-research-example",
+      "modelVersion": "HERA Frozen Primary Model",
+      "originalImage": "/research-library/images/sample_016/original.png",
+      "regionalImage": "/research-library/images/sample_016/regional_input.png",
+      "localizedImage": "/research-library/images/sample_016/localized.png",
+      "localization": {
+        "x": 0.0,
+        "y": 27.142857142857142,
+        "width": 99.52380952380952,
+        "height": 72.85714285714285
+      },
+      "predictedClass": 4,
+      "referenceClass": 4,
+      "reviewStatus": "deferred",
+      "correct": true,
+      "datasetSplit": "validation",
+      "explainability": {
+        "method": "Signed occlusion sensitivity",
+        "globalHeatmap": "/research-library/images/sample_016/global_heatmap.png",
+        "regionalHeatmap": "/research-library/images/sample_016/regional_heatmap.png",
+        "globalOverlay": "/research-library/images/sample_016/global_overlay.png",
+        "regionalOverlay": "/research-library/images/sample_016/regional_overlay.png",
+        "comparison": "/research-library/images/sample_016/comparison.png",
+        "sharedColorLimit": 0.35805806517601013,
+        "globalMeanAbsoluteSensitivity": 0.0500756748476807,
+        "regionalMeanAbsoluteSensitivity": 0.11336420932594611
+      }
+    }
+  },
+  {
+    "id": "sample_017",
+    "title": "Research Example 18",
+    "description": "Saved experimental morphology classification and explainability example.",
+    "thumbnail": "/research-library/images/sample_017/original.png",
+    "prediction": {
+      "id": "sample_017",
+      "source": "saved-research-example",
+      "modelVersion": "HERA Frozen Primary Model",
+      "originalImage": "/research-library/images/sample_017/original.png",
+      "regionalImage": "/research-library/images/sample_017/regional_input.png",
+      "localizedImage": "/research-library/images/sample_017/localized.png",
+      "localization": {
+        "x": 4.761904761904762,
+        "y": 0.0,
+        "width": 95.23809523809523,
+        "height": 90.95238095238095
+      },
+      "predictedClass": 4,
+      "referenceClass": 4,
+      "reviewStatus": "deferred",
+      "correct": true,
+      "datasetSplit": "validation",
+      "explainability": {
+        "method": "Signed occlusion sensitivity",
+        "globalHeatmap": "/research-library/images/sample_017/global_heatmap.png",
+        "regionalHeatmap": "/research-library/images/sample_017/regional_heatmap.png",
+        "globalOverlay": "/research-library/images/sample_017/global_overlay.png",
+        "regionalOverlay": "/research-library/images/sample_017/regional_overlay.png",
+        "comparison": "/research-library/images/sample_017/comparison.png",
+        "sharedColorLimit": 0.35651421546936035,
+        "globalMeanAbsoluteSensitivity": 0.11091053607512494,
+        "regionalMeanAbsoluteSensitivity": 0.05778367239601758
+      }
+    }
+  },
+  {
+    "id": "sample_018",
+    "title": "Research Example 19",
+    "description": "Saved experimental morphology classification and explainability example.",
+    "thumbnail": "/research-library/images/sample_018/original.png",
+    "prediction": {
+      "id": "sample_018",
+      "source": "saved-research-example",
+      "modelVersion": "HERA Frozen Primary Model",
+      "originalImage": "/research-library/images/sample_018/original.png",
+      "regionalImage": "/research-library/images/sample_018/regional_input.png",
+      "localizedImage": "/research-library/images/sample_018/localized.png",
+      "localization": {
+        "x": 15.714285714285714,
+        "y": 4.761904761904762,
+        "width": 82.38095238095238,
+        "height": 95.23809523809523
+      },
+      "predictedClass": 3,
+      "referenceClass": 4,
+      "reviewStatus": "accepted",
+      "correct": false,
+      "datasetSplit": "validation",
+      "explainability": {
+        "method": "Signed occlusion sensitivity",
+        "globalHeatmap": "/research-library/images/sample_018/global_heatmap.png",
+        "regionalHeatmap": "/research-library/images/sample_018/regional_heatmap.png",
+        "globalOverlay": "/research-library/images/sample_018/global_overlay.png",
+        "regionalOverlay": "/research-library/images/sample_018/regional_overlay.png",
+        "comparison": "/research-library/images/sample_018/comparison.png",
+        "sharedColorLimit": 0.2941741943359375,
+        "globalMeanAbsoluteSensitivity": 0.07912141586444815,
+        "regionalMeanAbsoluteSensitivity": 0.06320791645925872
+      }
+    }
+  },
+  {
+    "id": "sample_019",
+    "title": "Research Example 20",
+    "description": "Saved experimental morphology classification and explainability example.",
+    "thumbnail": "/research-library/images/sample_019/original.png",
+    "prediction": {
+      "id": "sample_019",
+      "source": "saved-research-example",
+      "modelVersion": "HERA Frozen Primary Model",
+      "originalImage": "/research-library/images/sample_019/original.png",
+      "regionalImage": "/research-library/images/sample_019/regional_input.png",
+      "localizedImage": "/research-library/images/sample_019/localized.png",
+      "localization": {
+        "x": 2.857142857142857,
+        "y": 14.761904761904763,
+        "width": 97.14285714285714,
+        "height": 85.23809523809524
+      },
+      "predictedClass": 4,
+      "referenceClass": 4,
+      "reviewStatus": "deferred",
+      "correct": true,
+      "datasetSplit": "validation",
+      "explainability": {
+        "method": "Signed occlusion sensitivity",
+        "globalHeatmap": "/research-library/images/sample_019/global_heatmap.png",
+        "regionalHeatmap": "/research-library/images/sample_019/regional_heatmap.png",
+        "globalOverlay": "/research-library/images/sample_019/global_overlay.png",
+        "regionalOverlay": "/research-library/images/sample_019/regional_overlay.png",
+        "comparison": "/research-library/images/sample_019/comparison.png",
+        "sharedColorLimit": 0.3932006359100342,
+        "globalMeanAbsoluteSensitivity": 0.09598537762554324,
+        "regionalMeanAbsoluteSensitivity": 0.19898993962881517
+      }
+    }
+  },
+  {
+    "id": "sample_020",
+    "title": "Research Example 21",
+    "description": "Saved experimental morphology classification and explainability example.",
+    "thumbnail": "/research-library/images/sample_020/original.png",
+    "prediction": {
+      "id": "sample_020",
+      "source": "saved-research-example",
+      "modelVersion": "HERA Frozen Primary Model",
+      "originalImage": "/research-library/images/sample_020/original.png",
+      "regionalImage": "/research-library/images/sample_020/regional_input.png",
+      "localizedImage": "/research-library/images/sample_020/localized.png",
+      "localization": {
+        "x": 7.6190476190476195,
+        "y": 13.333333333333334,
+        "width": 91.42857142857143,
+        "height": 86.66666666666667
+      },
+      "predictedClass": 5,
+      "referenceClass": 5,
+      "reviewStatus": "accepted",
+      "correct": true,
+      "datasetSplit": "validation",
+      "explainability": {
+        "method": "Signed occlusion sensitivity",
+        "globalHeatmap": "/research-library/images/sample_020/global_heatmap.png",
+        "regionalHeatmap": "/research-library/images/sample_020/regional_heatmap.png",
+        "globalOverlay": "/research-library/images/sample_020/global_overlay.png",
+        "regionalOverlay": "/research-library/images/sample_020/regional_overlay.png",
+        "comparison": "/research-library/images/sample_020/comparison.png",
+        "sharedColorLimit": 0.22777116298675537,
+        "globalMeanAbsoluteSensitivity": 0.06043926459185931,
+        "regionalMeanAbsoluteSensitivity": 0.056331170760855385
+      }
+    }
+  },
+  {
+    "id": "sample_021",
+    "title": "Research Example 22",
+    "description": "Saved experimental morphology classification and explainability example.",
+    "thumbnail": "/research-library/images/sample_021/original.png",
+    "prediction": {
+      "id": "sample_021",
+      "source": "saved-research-example",
+      "modelVersion": "HERA Frozen Primary Model",
+      "originalImage": "/research-library/images/sample_021/original.png",
+      "regionalImage": "/research-library/images/sample_021/regional_input.png",
+      "localizedImage": "/research-library/images/sample_021/localized.png",
+      "localization": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 93.33333333333333,
+        "height": 90.0
+      },
+      "predictedClass": 5,
+      "referenceClass": 5,
+      "reviewStatus": "accepted",
+      "correct": true,
+      "datasetSplit": "validation",
+      "explainability": {
+        "method": "Signed occlusion sensitivity",
+        "globalHeatmap": "/research-library/images/sample_021/global_heatmap.png",
+        "regionalHeatmap": "/research-library/images/sample_021/regional_heatmap.png",
+        "globalOverlay": "/research-library/images/sample_021/global_overlay.png",
+        "regionalOverlay": "/research-library/images/sample_021/regional_overlay.png",
+        "comparison": "/research-library/images/sample_021/comparison.png",
+        "sharedColorLimit": 0.34559524059295654,
+        "globalMeanAbsoluteSensitivity": 0.11272634322545966,
+        "regionalMeanAbsoluteSensitivity": 0.1276955130148907
+      }
+    }
+  },
+  {
+    "id": "sample_022",
+    "title": "Research Example 23",
+    "description": "Saved experimental morphology classification and explainability example.",
+    "thumbnail": "/research-library/images/sample_022/original.png",
+    "prediction": {
+      "id": "sample_022",
+      "source": "saved-research-example",
+      "modelVersion": "HERA Frozen Primary Model",
+      "originalImage": "/research-library/images/sample_022/original.png",
+      "regionalImage": "/research-library/images/sample_022/regional_input.png",
+      "localizedImage": "/research-library/images/sample_022/localized.png",
+      "localization": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 84.28571428571429,
+        "height": 93.80952380952381
+      },
+      "predictedClass": 4,
+      "referenceClass": 5,
+      "reviewStatus": "deferred",
+      "correct": false,
+      "datasetSplit": "validation",
+      "explainability": {
+        "method": "Signed occlusion sensitivity",
+        "globalHeatmap": "/research-library/images/sample_022/global_heatmap.png",
+        "regionalHeatmap": "/research-library/images/sample_022/regional_heatmap.png",
+        "globalOverlay": "/research-library/images/sample_022/global_overlay.png",
+        "regionalOverlay": "/research-library/images/sample_022/regional_overlay.png",
+        "comparison": "/research-library/images/sample_022/comparison.png",
+        "sharedColorLimit": 0.3299792408943176,
+        "globalMeanAbsoluteSensitivity": 0.08203036961506824,
+        "regionalMeanAbsoluteSensitivity": 0.12039937960858248
+      }
+    }
+  },
+  {
+    "id": "sample_023",
+    "title": "Research Example 24",
+    "description": "Saved experimental morphology classification and explainability example.",
+    "thumbnail": "/research-library/images/sample_023/original.png",
+    "prediction": {
+      "id": "sample_023",
+      "source": "saved-research-example",
+      "modelVersion": "HERA Frozen Primary Model",
+      "originalImage": "/research-library/images/sample_023/original.png",
+      "regionalImage": "/research-library/images/sample_023/regional_input.png",
+      "localizedImage": "/research-library/images/sample_023/localized.png",
+      "localization": {
+        "x": 17.61904761904762,
+        "y": 24.285714285714285,
+        "width": 82.38095238095238,
+        "height": 75.71428571428571
+      },
+      "predictedClass": 4,
+      "referenceClass": 5,
+      "reviewStatus": "deferred",
+      "correct": false,
+      "datasetSplit": "validation",
+      "explainability": {
+        "method": "Signed occlusion sensitivity",
+        "globalHeatmap": "/research-library/images/sample_023/global_heatmap.png",
+        "regionalHeatmap": "/research-library/images/sample_023/regional_heatmap.png",
+        "globalOverlay": "/research-library/images/sample_023/global_overlay.png",
+        "regionalOverlay": "/research-library/images/sample_023/regional_overlay.png",
+        "comparison": "/research-library/images/sample_023/comparison.png",
+        "sharedColorLimit": 0.41109132766723633,
+        "globalMeanAbsoluteSensitivity": 0.044620007580640365,
+        "regionalMeanAbsoluteSensitivity": 0.20263497774698297
+      }
+    }
+  },
+  {
+    "id": "sample_024",
+    "title": "Research Example 25",
+    "description": "Saved experimental morphology classification and explainability example.",
+    "thumbnail": "/research-library/images/sample_024/original.png",
+    "prediction": {
+      "id": "sample_024",
+      "source": "saved-research-example",
+      "modelVersion": "HERA Frozen Primary Model",
+      "originalImage": "/research-library/images/sample_024/original.png",
+      "regionalImage": "/research-library/images/sample_024/regional_input.png",
+      "localizedImage": "/research-library/images/sample_024/localized.png",
+      "localization": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 100.0,
+        "height": 85.71428571428571
+      },
+      "predictedClass": 4,
+      "referenceClass": 5,
+      "reviewStatus": "accepted",
+      "correct": false,
+      "datasetSplit": "validation",
+      "explainability": {
+        "method": "Signed occlusion sensitivity",
+        "globalHeatmap": "/research-library/images/sample_024/global_heatmap.png",
+        "regionalHeatmap": "/research-library/images/sample_024/regional_heatmap.png",
+        "globalOverlay": "/research-library/images/sample_024/global_overlay.png",
+        "regionalOverlay": "/research-library/images/sample_024/regional_overlay.png",
+        "comparison": "/research-library/images/sample_024/comparison.png",
+        "sharedColorLimit": 0.2520782947540283,
+        "globalMeanAbsoluteSensitivity": 0.054849558642932346,
+        "regionalMeanAbsoluteSensitivity": 0.09133026429585048
+      }
+    }
+  }
+]

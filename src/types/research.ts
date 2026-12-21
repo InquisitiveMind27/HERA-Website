@@ -62,10 +62,10 @@ export interface ResearchPrediction {
   predictedClass: MorphologyClass
   referenceClass?: MorphologyClass
 
-  calibratedConfidence: number
+  calibratedConfidence?: number
   originalConfidence?: number
 
-  probabilities: ClassProbability[]
+ probabilities?: ClassProbability[]
 
   reviewStatus: ReviewStatus
   correct?: boolean
