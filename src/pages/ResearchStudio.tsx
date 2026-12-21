@@ -23,7 +23,7 @@ import ImageWorkspace from '../components/studio/ImageWorkspace'
 import PredictionPanel from '../components/studio/PredictionPanel'
 import UncertaintyPanel from '../components/studio/UncertaintyPanel'
 import ExplainabilityViewer from '../components/studio/ExplainabilityViewer'
-
+import LiveClassifier from '../components/live-classifier/LiveClassifier'
 
 import {
   researchLimitations,
@@ -281,7 +281,16 @@ export default function ResearchStudio() {
 
       </section>
 
-      {/* SCIENTIFIC LIMITATIONS */}
+      {/* LIVE CLASSIFICATION WORKSPACE */}
+
+        <div
+          id="live-classification"
+          className="mx-auto max-w-7xl scroll-mt-28 px-4 md:px-6"
+        >
+          <LiveClassifier />
+        </div>
+
+        {/* SCIENTIFIC LIMITATIONS */}
 
       <section className="border-y border-white/10 bg-[#1b1826]">
 

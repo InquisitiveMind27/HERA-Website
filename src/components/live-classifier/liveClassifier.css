@@ -1,0 +1,607 @@
+
+.hera-live-classifier {
+    --hlc-plum: #58366d;
+    --hlc-purple: #79528e;
+    --hlc-muted: #706477;
+    --hlc-border: #e5dce9;
+    --hlc-lavender: #f5eff9;
+    --hlc-white: #ffffff;
+
+    width: 100%;
+    padding: clamp(20px, 3vw, 36px);
+    margin: 32px 0;
+    border: 1px solid var(--hlc-border);
+    border-radius: 24px;
+    background: linear-gradient(
+        145deg,
+        #fcf9fd 0%,
+        #f8f3fa 100%
+    );
+    color: var(--hlc-plum);
+}
+
+.hera-live-classifier *,
+.hera-live-classifier *::before,
+.hera-live-classifier *::after {
+    box-sizing: border-box;
+}
+
+.hera-live-classifier .hlc-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+}
+
+.hera-live-classifier .hlc-header-icon {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    border-radius: 18px;
+    background: #ede3f3;
+    color: var(--hlc-purple);
+}
+
+.hera-live-classifier .hlc-header > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.hera-live-classifier .hlc-eyebrow {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--hlc-purple);
+    margin-bottom: 5px;
+}
+
+.hera-live-classifier .hlc-header h2 {
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 7px;
+    color: var(--hlc-plum);
+}
+
+.hera-live-classifier .hlc-header p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--hlc-muted);
+    margin: 0;
+}
+
+.hera-live-classifier .hlc-research-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: 1px solid var(--hlc-border);
+    border-radius: 30px;
+    background: #ffffff;
+    color: var(--hlc-purple);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.hera-live-classifier .hlc-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 17px;
+    margin-bottom: 24px;
+    background: #f0e8f5;
+    border: 1px solid #e2d4eb;
+    border-radius: 14px;
+    color: var(--hlc-plum);
+}
+
+.hera-live-classifier .hlc-consent > svg {
+    flex-shrink: 0;
+}
+
+.hera-live-classifier .hlc-consent label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.hera-live-classifier .hlc-consent input {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    accent-color: var(--hlc-purple);
+}
+
+.hera-live-classifier .hlc-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr) minmax(0, 1fr);
+    gap: 22px;
+    align-items: stretch;
+}
+
+.hera-live-classifier .hlc-input-panel,
+.hera-live-classifier .hlc-result-panel {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--hlc-border);
+    border-radius: 18px;
+    background: var(--hlc-white);
+}
+
+.hera-live-classifier .hlc-input-panel h3,
+.hera-live-classifier .hlc-result-panel h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 16px;
+    font-weight: 650;
+    color: var(--hlc-plum);
+    margin: 0 0 20px;
+}
+
+.hera-live-classifier .hlc-dropzone {
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px 16px;
+    border: 2px dashed #cbb7d9;
+    border-radius: 15px;
+    background: #fcf9fd;
+    text-align: center;
+    transition:
+        background 180ms ease,
+        border-color 180ms ease;
+}
+
+.hera-live-classifier .hlc-dropzone > svg {
+    color: var(--hlc-purple);
+    margin-bottom: 3px;
+}
+
+.hera-live-classifier .hlc-dropzone strong {
+    font-size: 16px;
+    color: var(--hlc-plum);
+}
+
+.hera-live-classifier .hlc-dropzone p {
+    font-size: 13px;
+    color: var(--hlc-muted);
+    margin: 0;
+}
+
+.hera-live-classifier .hlc-dropzone small {
+    font-size: 11px;
+    color: var(--hlc-muted);
+}
+
+.hera-live-classifier .hlc-dragging {
+    background: #eee3f5;
+    border-color: var(--hlc-purple);
+}
+
+.hera-live-classifier .hlc-browse {
+    padding: 10px 20px;
+    margin-top: 6px;
+    border: 1px solid #d7c5e2;
+    border-radius: 10px;
+    background: #f0e7f5;
+    color: var(--hlc-plum);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 180ms ease;
+}
+
+.hera-live-classifier .hlc-browse:hover:not(:disabled) {
+    background: #e6d8ef;
+}
+
+.hera-live-classifier .hlc-preview {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+    height: 260px;
+    padding: 16px;
+    background: #f7f3f9;
+    border: 1px solid var(--hlc-border);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.hera-live-classifier .hlc-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.hera-live-classifier .hlc-remove {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    background: #ffffff;
+    color: var(--hlc-plum);
+    border: 1px solid var(--hlc-border);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.hera-live-classifier .hlc-file-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: #f8f4fa;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.hera-live-classifier .hlc-file-info span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hera-live-classifier .hlc-file-info small {
+    flex-shrink: 0;
+    color: var(--hlc-muted);
+}
+
+.hera-live-classifier .hlc-authorization {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.hera-live-classifier .hlc-authorization label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.hera-live-classifier .hlc-authorization input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #d9cce1;
+    border-radius: 10px;
+    background: #fcfafc;
+    color: var(--hlc-plum);
+    font-size: 13px;
+}
+
+.hera-live-classifier .hlc-authorization input::placeholder {
+    color: #796d80;
+}
+
+.hera-live-classifier .hlc-authorization small {
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--hlc-muted);
+}
+
+.hera-live-classifier .hlc-classify {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(
+        135deg,
+        #79528e,
+        #58366d
+    );
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 180ms ease;
+}
+
+.hera-live-classifier .hlc-classify:hover:not(:disabled) {
+    background: #58366d;
+}
+
+.hera-live-classifier button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.hera-live-classifier button:focus-visible,
+.hera-live-classifier input:focus-visible {
+    outline: 3px solid #9672ad;
+    outline-offset: 3px;
+}
+
+.hera-live-classifier .hlc-result-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.hera-live-classifier .hlc-placeholder {
+    flex: 1;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 30px 18px;
+    border: 1px dashed #ded1e6;
+    border-radius: 14px;
+    background: #fcfafc;
+    text-align: center;
+}
+
+.hera-live-classifier .hlc-placeholder > svg {
+    color: #997eac;
+}
+
+.hera-live-classifier .hlc-placeholder h4 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.hera-live-classifier .hlc-placeholder p {
+    max-width: 270px;
+    margin: 0;
+    color: var(--hlc-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.hera-live-classifier .hlc-result {
+    padding: 24px;
+    border: 1px solid var(--hlc-border);
+    border-radius: 15px;
+    background: #faf7fc;
+}
+
+.hera-live-classifier .hlc-result-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    font-weight: 650;
+    margin-bottom: 20px;
+}
+
+.hera-live-classifier .hlc-retained .hlc-result-status {
+    color: #286749;
+}
+
+.hera-live-classifier .hlc-deferred .hlc-result-status {
+    color: #926019;
+}
+
+.hera-live-classifier .hlc-result-title {
+    margin: 0 0 12px;
+    color: var(--hlc-plum);
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.hera-live-classifier .hlc-result > p {
+    color: var(--hlc-muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0 0 22px;
+}
+
+.hera-live-classifier .hlc-confidence {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 17px;
+    border: 1px solid var(--hlc-border);
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.hera-live-classifier .hlc-confidence span {
+    font-size: 11px;
+    color: var(--hlc-muted);
+}
+
+.hera-live-classifier .hlc-confidence strong {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.hera-live-classifier .hlc-retained .hlc-confidence strong {
+    color: #286749;
+}
+
+.hera-live-classifier .hlc-deferred .hlc-confidence strong {
+    color: #926019;
+}
+
+.hera-live-classifier .hlc-result-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding-top: 20px;
+    color: var(--hlc-muted);
+}
+
+.hera-live-classifier .hlc-result-notice svg {
+    flex-shrink: 0;
+}
+
+.hera-live-classifier .hlc-result-notice small {
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.hera-live-classifier .hlc-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 16px;
+    padding: 13px;
+    background: #fff2f2;
+    border: 1px solid #efd0d0;
+    border-radius: 10px;
+    color: #9d3030;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.hera-live-classifier .hlc-error svg {
+    flex-shrink: 0;
+}
+
+.hera-live-classifier .hlc-offline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 38px 24px;
+    background: #ffffff;
+    border: 1px solid var(--hlc-border);
+    border-radius: 16px;
+    text-align: center;
+}
+
+.hera-live-classifier .hlc-offline > svg {
+    color: var(--hlc-purple);
+}
+
+.hera-live-classifier .hlc-offline h3 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 650;
+}
+
+.hera-live-classifier .hlc-offline p {
+    max-width: 540px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--hlc-muted);
+}
+
+.hera-live-classifier .hlc-disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 17px;
+    margin-top: 24px;
+    background: #eee5f3;
+    border-radius: 12px;
+}
+
+.hera-live-classifier .hlc-disclaimer svg {
+    flex-shrink: 0;
+    color: var(--hlc-purple);
+}
+
+.hera-live-classifier .hlc-disclaimer p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--hlc-plum);
+}
+
+.hera-live-classifier .hlc-spinner {
+    animation: hera-live-spin 1s linear infinite;
+}
+
+@keyframes hera-live-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 800px) {
+    .hera-live-classifier .hlc-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hera-live-classifier .hlc-placeholder {
+        min-height: 240px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hera-live-classifier {
+        padding: 16px;
+        border-radius: 18px;
+    }
+
+    .hera-live-classifier .hlc-input-panel,
+    .hera-live-classifier .hlc-result-panel {
+        padding: 16px;
+    }
+
+    .hera-live-classifier .hlc-header-icon {
+        width: 46px;
+        height: 46px;
+    }
+
+    .hera-live-classifier .hlc-header {
+        gap: 12px;
+    }
+
+    .hera-live-classifier .hlc-result {
+        padding: 18px;
+    }
+
+    .hera-live-classifier .hlc-dropzone {
+        min-height: 240px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hera-live-classifier *,
+    .hera-live-classifier *::before,
+    .hera-live-classifier *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+@media (max-width: 480px) {
+    .hera-live-classifier .hlc-header {
+        display: grid;
+        grid-template-columns: 46px minmax(0, 1fr);
+        align-items: start;
+        gap: 12px;
+    }
+
+    .hera-live-classifier .hlc-research-badge {
+        grid-column: 2;
+        justify-self: start;
+    }
+}
