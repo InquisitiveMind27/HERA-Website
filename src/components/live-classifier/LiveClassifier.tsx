@@ -12,7 +12,6 @@ import {
     CheckCircle2,
     Loader2,
     X,
-    LockKeyhole,
     FlaskConical,
     Info
 } from "lucide-react";
@@ -20,7 +19,6 @@ import {
 import {
     classifyResearchImage,
     validateResearchImage,
-    isLocalClassifierEnvironment,
     type LiveClassifierResult
 } from "../../services/liveClassifierApi";
 
@@ -28,19 +26,19 @@ export default function LiveClassifier() {
 
     const [file, setFile] = useState<File | null>(null);
     const [preview, setPreview] = useState<string | null>(null);
-    const [token, setToken] = useState("");
+
     const [result, setResult] =
         useState<LiveClassifierResult | null>(null);
 
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
     const [dragging, setDragging] = useState(false);
-    const [consent, setConsent] = useState(false);
+
 
     const inputRef = useRef<HTMLInputElement>(null);
     const requestRef = useRef<AbortController | null>(null);
 
-    const localEnvironment = isLocalClassifierEnvironment();
+
 
     useEffect(() => {
 
@@ -63,7 +61,7 @@ export default function LiveClassifier() {
 
     function selectImage(selected: File) {
 
-        if (loading || !localEnvironment || !consent) return;
+        if (loading) return;
 
         setError("");
         setResult(null);
@@ -105,12 +103,7 @@ export default function LiveClassifier() {
 
     async function handleClassification() {
 
-        if (
-            !file ||
-            !consent ||
-            loading ||
-            !localEnvironment
-        ) return;
+        if (!file || loading) return;
 
         setLoading(true);
         setError("");
@@ -124,7 +117,6 @@ export default function LiveClassifier() {
 
             const prediction = await classifyResearchImage(
                 file,
-                token,
                 controller.signal
             );
 
@@ -187,64 +179,15 @@ export default function LiveClassifier() {
 
             </header>
 
-            {!localEnvironment ? (
-
-                <div className="hlc-offline">
-
-                    <LockKeyhole size={30} />
-
-                    <h3>
-                        Restricted research environment
-                    </h3>
-
-                    <p>
-                        Live image classification is currently
-                        available only within the authorized
-                        local research environment.
-                    </p>
-
-                    <p>
-                        Public image uploads and patient
-                        submissions are not enabled.
-                    </p>
-
-                </div>
-
-            ) : (
-
-                <>
+            <>
 
                     <div className="hlc-consent">
-
-                        <ShieldCheck size={22} />
-
-                        <label>
-                            <input
-                                type="checkbox"
-                                checked={consent}
-                                onChange={(event) => {
-                                    const accepted =
-                                        event.target.checked;
-
-                                    setConsent(accepted);
-
-                                    if (!accepted) {
-                                        clearImage();
-                                        setToken("");
-                                    }
-                                }}
-                            />
-
-                            <span>
-                                I confirm that I am using an
-                                authorized research demonstration
-                                image and not submitting patient
-                                or clinical data.
-                            </span>
-
-                        </label>
-
-                    </div>
+        <ShieldCheck size={22} />
+        <p>
+            Research demonstration only. Use authorized
+            research images, not patient or clinical data.
+        </p>
+    </div>
 
                     <div className="hlc-layout">
 
@@ -260,7 +203,7 @@ export default function LiveClassifier() {
                                 type="file"
                                 accept="image/png,image/jpeg"
                                 hidden
-                                disabled={loading || !consent}
+                                disabled={loading}
                                 onChange={(event) => {
 
                                     const selected =
@@ -305,7 +248,7 @@ export default function LiveClassifier() {
                                     onDragOver={(event) => {
                                         event.preventDefault();
 
-                                        if (consent && !loading) {
+                                        if (!loading) {
                                             setDragging(true);
                                         }
                                     }}
@@ -343,7 +286,7 @@ export default function LiveClassifier() {
                                     <button
                                         type="button"
                                         className="hlc-browse"
-                                        disabled={!consent || loading}
+                                        disabled={loading}
                                         onClick={() =>
                                             inputRef.current?.click()
                                         }
@@ -370,48 +313,12 @@ export default function LiveClassifier() {
 
                             )}
 
-                            <div className="hlc-authorization">
-
-                                <label htmlFor="hlc-token">
-                                    <LockKeyhole size={15} />
-                                    Local authorization token
-                                </label>
-
-                                <input
-                                    id="hlc-token"
-                                    type="password"
-                                    value={token}
-                                    autoComplete="off"
-                                    spellCheck={false}
-                                    disabled={loading || !consent}
-                                    placeholder="Enter local access token"
-                                    onChange={(event) => {
-
-                                        setToken(event.target.value);
-                                        setResult(null);
-                                        setError("");
-                                    }}
-                                />
-
-                                <small>
-                                    Required for authorized local
-                                    research access. Not saved by
-                                    HERA.
-                                </small>
-
-                            </div>
+                            
 
                             <button
                                 type="button"
                                 className="hlc-classify"
-                                disabled={
-                                    !file ||
-                                    !consent ||
-                                    !/^[a-f0-9]{64}$/i.test(
-                                        token.trim()
-                                    ) ||
-                                    loading
-                                }
+                                disabled={!file || loading}
                                 onClick={handleClassification}
                             >
 
@@ -572,9 +479,7 @@ export default function LiveClassifier() {
 
                 </>
 
-            )}
-
-            <footer className="hlc-disclaimer">
+<footer className="hlc-disclaimer">
 
                 <ShieldCheck size={21} />
 

@@ -1,5 +1,5 @@
 
-const API_BASE = "http://127.0.0.1:8001";
+const API_BASE = import.meta.env.VITE_HERA_API_URL || "/api/live";
 
 export const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 
@@ -21,25 +21,9 @@ export interface LiveClassifierResult {
     disclaimer: string;
 }
 
-export function isLocalClassifierEnvironment(): boolean {
-    if (typeof window === "undefined") {
-        return false;
-    }
 
-    return (
-        window.location.hostname === "localhost" ||
-        window.location.hostname === "127.0.0.1"
-    );
-}
 
-function verifyLocalEnvironment(): void {
-    if (!isLocalClassifierEnvironment()) {
-        throw new Error(
-            "Live classification is currently available " +
-            "only in the authorized local research environment."
-        );
-    }
-}
+
 
 export function validateResearchImage(file: File): void {
     if (!["image/png", "image/jpeg"].includes(file.type)) {
@@ -63,7 +47,7 @@ export async function getLiveClassifierHealth(
     signal?: AbortSignal
 ): Promise<LiveClassifierHealth> {
 
-    verifyLocalEnvironment();
+
 
     const response = await fetch(`${API_BASE}/health`, {
         method: "GET",
@@ -75,7 +59,7 @@ export async function getLiveClassifierHealth(
 
     if (!response.ok) {
         throw new Error(
-            "The local HERA classification service is unavailable."
+            "The HERA classification service is unavailable."
         );
     }
 
@@ -98,26 +82,20 @@ export async function getLiveClassifierHealth(
 
 export async function classifyResearchImage(
     file: File,
-    token: string,
     signal?: AbortSignal
 ): Promise<LiveClassifierResult> {
 
-    verifyLocalEnvironment();
+
     validateResearchImage(file);
 
-    if (!/^[a-f0-9]{64}$/i.test(token.trim())) {
-        throw new Error(
-            "A valid local authorization token is required."
-        );
-    }
 
-    await getLiveClassifierHealth(signal);
+
+
 
     const response = await fetch(`${API_BASE}/predict`, {
         method: "POST",
         headers: {
-            "Content-Type": file.type,
-            "X-HERA-Token": token.trim()
+            "Content-Type": file.type
         },
         body: file,
         cache: "no-store",
@@ -134,7 +112,7 @@ export async function classifyResearchImage(
                 );
             case 401:
                 throw new Error(
-                    "Local authorization failed."
+                    "Classification service authorization failed."
                 );
             case 403:
                 throw new Error(
