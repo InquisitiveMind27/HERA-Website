@@ -271,6 +271,17 @@ export default function ExtendedLiveClassifier() {
                     Complete grade not assessable
                 </p>
             )}
+            {activeSample?.recordedOutcome === "Live birth" && (
+                <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+                    <span className="text-sm text-[#b8b1c4]">
+                        Recorded clinical outcome
+                    </span>
+                    <span className="rounded-lg bg-emerald-500/15 px-3 py-2 text-sm font-semibold text-emerald-300">
+                        Live birth
+                    </span>
+                </div>
+            )}
+
         </div>
     );
 })()}
