@@ -243,7 +243,38 @@ export default function ExtendedLiveClassifier() {
                                 <div className="mt-2 h-2 rounded-full bg-white/10"><div className="h-2 rounded-full bg-[#83c5b9]" style={{width:`${disagree.score*100}%`}}/></div>
                             </div>;
                         })}
-                        <p className="text-xs leading-relaxed text-[#b8b1c4]">Gardner grades follow Kromp dataset conventions. ICM disagreement detection did not outperform the baseline. ICM and TE results apply only when assessable.</p>
+                        
+{(() => {
+    const exp = result.morphology.EXP.code + 1;
+    const icm = ["A", "B", "C"][result.morphology.ICM.code];
+    const te = ["A", "B", "C"][result.morphology.TE.code];
+
+    const assessable = exp >= 3 && !endpoints.some(
+        task => activeSample?.expertAgreement?.[task] === "Not assessable"
+    );
+
+    return (
+        <div className="rounded-xl border border-[#83c5b9]/30 bg-[#83c5b9]/5 p-5">
+            <p className="text-sm font-semibold text-[#b8b1c4]">
+                AI Gardner grading
+            </p>
+            <p className="mt-2 text-4xl font-bold text-[#83c5b9]">
+                {assessable ? `${exp}${icm}${te}` : `Expansion grade ${exp}`}
+            </p>
+            {assessable && icm === "A" && te === "A" && (
+                <p className="mt-2 text-sm text-[#83c5b9]">
+                    Excellent morphological quality
+                </p>
+            )}
+            {!assessable && (
+                <p className="mt-2 text-sm text-[#b8b1c4]">
+                    Complete grade not assessable
+                </p>
+            )}
+        </div>
+    );
+})()}
+
                     </div> : <div className="mt-12 text-center text-[#b8b1c4]"><ScanLine className="mx-auto mb-3" size={40}/><p>Choose a research image and run a prediction.</p></div>}
                 </div>
             </div>
