@@ -156,12 +156,12 @@ export default function ExtendedLiveClassifier() {
                             const disagree=result.disagreement[task];
                             return <div key={task} className="rounded-xl border border-white/10 bg-[#171522] p-4">
                                 <div className="flex items-center justify-between gap-3"><h4 className="font-semibold">{labels[task]}</h4><strong className="text-[#b9a5d8]">Grade {task === "EXP" ? morph.code + 1 : ["A", "B", "C"][morph.code]}</strong></div>
-                                <p className="mt-2 text-xs text-[#b8b1c4]">Model class confidence: {(morph.confidence*100).toFixed(1)}%</p>
-                                <div className="mt-4 flex justify-between gap-2 text-sm"><span className="text-[#b8b1c4]">MUSE disagreement score</span><strong>{(disagree.score*100).toFixed(1)}%</strong></div>
+                                <p className="mt-2 text-xs text-[#b8b1c4]">Model confidence: {(morph.confidence*100).toFixed(1)}%</p>
+                                <div className="mt-4 flex justify-between gap-2 text-sm"><span className="text-[#b8b1c4]">Estimated embryologist disagreement</span><strong>{(disagree.score*100).toFixed(1)}%</strong></div>
                                 <div className="mt-2 h-2 rounded-full bg-white/10"><div className="h-2 rounded-full bg-[#83c5b9]" style={{width:`${disagree.score*100}%`}}/></div>
                             </div>;
                         })}
-                        <p className="text-xs leading-relaxed text-[#b8b1c4]">Morph: frozen F1, seed 42. Gardner grades are decoded according to the published Kromp dataset coding. MUSE scores are exploratory model estimates, not expert-confirmed disagreement. ICM did not outperform the raw-uncertainty baseline in held-out testing. ICM and TE were evaluated only when assessable; their displayed predictions may not be applicable to every image.</p>
+                        <p className="text-xs leading-relaxed text-[#b8b1c4]">Model confidence indicates how strongly the model favors a grade. Embryologist disagreement is estimated, not observed. ICM disagreement prediction did not outperform the baseline. ICM and TE grades apply only when assessable. Research use only.</p>
                     </div> : <div className="mt-12 text-center text-[#b8b1c4]"><ScanLine className="mx-auto mb-3" size={40}/><p>Choose a research image and run a prediction.</p></div>}
                 </div>
             </div>
