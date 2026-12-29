@@ -22,5 +22,55 @@
   {
     "label": "Example 6",
     "url": "/kromp-demo/example-6.png"
+  },
+  {
+    "label": "Case 1",
+    "url": "/kromp-demo/example-7.png",
+    "recordedOutcome": "Live birth",
+    "expertAgreement": {
+      "EXP": "Complete agreement",
+      "ICM": "Complete agreement",
+      "TE": "High ambiguity"
+    }
+  },
+  {
+    "label": "Case 2",
+    "url": "/kromp-demo/example-8.png",
+    "recordedOutcome": "Live birth",
+    "expertAgreement": {
+      "EXP": "Moderate ambiguity",
+      "ICM": "Complete agreement",
+      "TE": "Complete agreement"
+    }
+  },
+  {
+    "label": "Case 3",
+    "url": "/kromp-demo/example-9.png",
+    "recordedOutcome": "Live birth",
+    "expertAgreement": {
+      "EXP": "Complete agreement",
+      "ICM": "Complete agreement",
+      "TE": "High ambiguity"
+    }
+  },
+  {
+    "label": "Case 4",
+    "url": "/kromp-demo/example-10.png",
+    "recordedOutcome": "Live birth",
+    "expertAgreement": {
+      "EXP": "Complete agreement",
+      "ICM": "High ambiguity",
+      "TE": "Not assessable"
+    }
+  },
+  {
+    "label": "Case 5",
+    "url": "/kromp-demo/example-11.png",
+    "recordedOutcome": "Live birth",
+    "expertAgreement": {
+      "EXP": "Complete agreement",
+      "ICM": "High ambiguity",
+      "TE": "Complete agreement"
+    }
   }
 ]

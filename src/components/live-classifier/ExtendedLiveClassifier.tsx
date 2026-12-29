@@ -13,7 +13,12 @@ type Result = {
     researchOnly: boolean;
     disclaimer: string;
 };
-type Sample = { label: string; url: string };
+type Sample = {
+        label: string;
+        url: string;
+        recordedOutcome?: string;
+        expertAgreement?: Record<Endpoint, string>;
+    };
 const labels: Record<Endpoint, string> = { EXP: "Expansion", ICM: "Inner cell mass", TE: "Trophectoderm" };
 const panel = "rounded-2xl border border-white/10 bg-[#211e2d] p-5 md:p-6";
 const button = "rounded-xl border border-white/15 px-4 py-3 text-sm font-semibold transition hover:border-[#83c5b9] disabled:opacity-50";
@@ -36,6 +41,7 @@ export default function ExtendedLiveClassifier() {
     const [file, setFile] = useState<File | null>(null);
     const [preview, setPreview] = useState<string | null>(null);
     const [samples, setSamples] = useState<Sample[]>([]);
+    const [activeSample, setActiveSample] = useState<Sample | null>(null);
     const [result, setResult] = useState<Result | null>(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
@@ -62,6 +68,7 @@ export default function ExtendedLiveClassifier() {
     }, [file]);
 
     function select(next: File) {
+        setActiveSample(null);
         setError("");
         setResult(null);
         setFile(null);
@@ -81,7 +88,10 @@ export default function ExtendedLiveClassifier() {
             const r = await fetch(item.url, {signal: abort.signal});
             if (!r.ok) throw new Error("Example image could not be loaded.");
             const blob = await r.blob();
-            if (!abort.signal.aborted) select(new File([blob], "research-example.png", {type:"image/png"}));
+            if (!abort.signal.aborted) {
+        select(new File([blob], "research-example.png", {type:"image/png"}));
+        setActiveSample(item);
+    }
         } catch (err) {
             if (!abort.signal.aborted) setError(err instanceof Error ? err.message : "Example could not be loaded.");
         } finally {
@@ -136,12 +146,67 @@ export default function ExtendedLiveClassifier() {
       <a className="ml-1 underline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>.
       Images selected, renamed and converted to RGB.
     </p>
-                        <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">{samples.map(s=>
+                        <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">{samples.filter(s => !s.recordedOutcome).map(s=>
                             <button key={s.url} disabled={loading} onClick={()=>void sample(s)} className="overflow-hidden rounded-lg border border-white/10 bg-[#171522] p-1 hover:border-[#83c5b9]">
                                 <img src={s.url} alt={s.label} className="aspect-square w-full object-contain"/><span className="text-xs text-[#b8b1c4]">{s.label}</span>
                             </button>)}</div>
                     </div>}
-                    <div className="mt-5 flex flex-wrap gap-3">
+                    
+    <div className="mt-6 rounded-xl border border-[#83c5b9]/25 p-4">
+        <h4 className="font-semibold text-[#83c5b9]">
+            Beyond Consensus: Live Birth Cases
+        </h4>
+
+        <p className="mt-2 text-xs leading-relaxed text-[#b8b1c4]">
+            Five selected cases with recorded embryologist disagreement
+            and live birth outcomes from the Kromp research dataset.
+        </p>
+
+        <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5">
+            {samples.filter(s => s.recordedOutcome === "Live birth").map(item => (
+                <button
+                    key={item.url}
+                    disabled={loading}
+                    onClick={() => void sample(item)}
+                    className="overflow-hidden rounded-lg border border-white/10 bg-[#171522] p-1 hover:border-[#83c5b9]"
+                >
+                    <img
+                        src={item.url}
+                        alt={item.label}
+                        className="aspect-square w-full object-contain"
+                    />
+                    <span className="text-xs text-[#b8b1c4]">
+                        {item.label}
+                    </span>
+                </button>
+            ))}
+        </div>
+
+        {activeSample?.recordedOutcome === "Live birth" && (
+            <div className="mt-4 rounded-xl bg-[#83c5b9]/10 p-4">
+                <p className="text-xs text-[#b8b1c4]">
+                    Recorded study outcome
+                </p>
+
+                <p className="mt-1 text-xl font-semibold text-[#83c5b9]">
+                    Live birth
+                </p>
+
+                <div className="mt-4 space-y-2">
+                    {endpoints.map(task => (
+                        <div key={task} className="flex justify-between gap-3 text-xs">
+                            <span>{labels[task]}</span>
+                            <span className="text-[#b9a5d8]">
+                                {activeSample.expertAgreement?.[task]}
+                            </span>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        )}
+    </div>
+
+<div className="mt-5 flex flex-wrap gap-3">
                         <button disabled={loading} className={button} onClick={()=>picker.current?.click()}>Upload image</button>
                         <button disabled={loading || !file} className={button+" bg-[#83c5b9]/15 text-[#83c5b9]"} onClick={()=>void predict()}>{loading ? <span className="flex items-center gap-2"><Loader2 className="animate-spin" size={16}/>Processing</span>:"Run live prediction"}</button>
                     </div>
@@ -154,14 +219,31 @@ export default function ExtendedLiveClassifier() {
                         {endpoints.map(task => {
                             const morph=result.morphology[task];
                             const disagree=result.disagreement[task];
+    const category = activeSample?.expertAgreement?.[task];
+
+    if (category === "Not assessable") {
+        return (
+            <div key={task} className="rounded-xl border border-white/10 bg-[#171522] p-4">
+                <h4 className="font-semibold">{labels[task]}</h4>
+                <p className="mt-2 text-sm text-[#b8b1c4]">
+                    Not assessable in the recorded expert annotation.
+                </p>
+            </div>
+        );
+    }
                             return <div key={task} className="rounded-xl border border-white/10 bg-[#171522] p-4">
                                 <div className="flex items-center justify-between gap-3"><h4 className="font-semibold">{labels[task]}</h4><strong className="text-[#b9a5d8]">Grade {task === "EXP" ? morph.code + 1 : ["A", "B", "C"][morph.code]}</strong></div>
                                 <p className="mt-2 text-xs text-[#b8b1c4]">Model confidence: {(morph.confidence*100).toFixed(1)}%</p>
-                                <div className="mt-4 flex justify-between gap-2 text-sm"><span className="text-[#b8b1c4]">Estimated embryologist disagreement</span><strong>{(disagree.score*100).toFixed(1)}%</strong></div>
+                                {category && (
+        <p className="mt-3 text-xs text-[#b9a5d8]">
+            Recorded expert category: {category}
+        </p>
+    )}
+    <div className="mt-4 flex justify-between gap-2 text-sm"><span className="text-[#b8b1c4]">Estimated embryologist disagreement</span><strong>{(disagree.score*100).toFixed(1)}%</strong></div>
                                 <div className="mt-2 h-2 rounded-full bg-white/10"><div className="h-2 rounded-full bg-[#83c5b9]" style={{width:`${disagree.score*100}%`}}/></div>
                             </div>;
                         })}
-                        <p className="text-xs leading-relaxed text-[#b8b1c4]">Model confidence indicates how strongly the model favors a grade. Embryologist disagreement is estimated, not observed. ICM disagreement prediction did not outperform the baseline. ICM and TE grades apply only when assessable. Research use only.</p>
+                        <p className="text-xs leading-relaxed text-[#b8b1c4]">Gardner grades follow Kromp dataset conventions. ICM disagreement detection did not outperform the baseline. ICM and TE results apply only when assessable.</p>
                     </div> : <div className="mt-12 text-center text-[#b8b1c4]"><ScanLine className="mx-auto mb-3" size={40}/><p>Choose a research image and run a prediction.</p></div>}
                 </div>
             </div>
