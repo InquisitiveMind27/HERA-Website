@@ -1,3 +1,4 @@
+import ExtendedLiveClassifier from "./ExtendedLiveClassifier";
 
 import "./liveClassifier.css";
 import { CLASS_DEFINITIONS } from "./classDefinitions";
@@ -22,7 +23,7 @@ import {
     type LiveClassifierResult
 } from "../../services/liveClassifierApi";
 
-export default function LiveClassifier() {
+function OriginalLiveClassifier() {
 
     const [file, setFile] = useState<File | null>(null);
     const [preview, setPreview] = useState<string | null>(null);
@@ -496,4 +497,17 @@ export default function LiveClassifier() {
         </section>
 
     );
+}
+
+export default function LiveClassifier() {
+    const [mode, setMode] = useState<"original" | "extended">("original");
+    return <div className="space-y-5">
+        <nav aria-label="Research classifier" className="flex flex-wrap gap-2 rounded-xl border border-white/10 bg-[#211e2d] p-3">
+            <button aria-pressed={mode === "original"} onClick={() => setMode("original")}
+                className={`rounded-lg px-4 py-3 text-sm font-semibold ${mode === "original" ? "bg-[#b9a5d8]/15 text-[#b9a5d8]" : "text-[#b8b1c4]"}`}>HERA Original</button>
+            <button aria-pressed={mode === "extended"} onClick={() => setMode("extended")}
+                className={`rounded-lg px-4 py-3 text-sm font-semibold ${mode === "extended" ? "bg-[#83c5b9]/15 text-[#83c5b9]" : "text-[#b8b1c4]"}`}>HERA-Morph + MUSE</button>
+        </nav>
+        {mode === "original" ? <OriginalLiveClassifier /> : <ExtendedLiveClassifier />}
+    </div>;
 }
