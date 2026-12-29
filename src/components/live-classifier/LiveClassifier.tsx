@@ -88,6 +88,25 @@ function OriginalLiveClassifier() {
         }
     }
 
+
+    async function selectExample(url: string, name: string) {
+        if (loading) return;
+        setLoading(true);
+        setError("");
+        setResult(null);
+
+        try {
+            const response = await fetch(url);
+            if (!response.ok) throw new Error("Sample image unavailable.");
+            const blob = await response.blob();
+            selectImage(new File([blob], name, { type: "image/png" }));
+        } catch (err) {
+            setError("Could not load sample image.");
+        } finally {
+            setLoading(false);
+        }
+    }
+
     function clearImage() {
 
         requestRef.current?.abort();
@@ -316,7 +335,38 @@ function OriginalLiveClassifier() {
 
                             
 
-                            <button
+                            
+<div className="hlc-examples">
+    <h4>ED4 research examples</h4>
+    <div className="hlc-example-grid">
+        {[1, 2, 3].map(i => (
+            <button
+                key={i}
+                type="button"
+                disabled={loading}
+                onClick={() => void selectExample(
+                    `/ed4-demo/example-${i}.png`,
+                    `ED4-example-${i}.png`
+                )}
+            >
+                <img
+                    src={`/ed4-demo/example-${i}.png`}
+                    alt={`ED4 research example ${i}`}
+                />
+                <span>Example {i}</span>
+            </button>
+        ))}
+    </div>
+    <details className="hlc-example-credits">
+        <summary>Image credits</summary>
+        <a href="https://osf.io/3kc2d/overview"
+           target="_blank" rel="noreferrer">
+            ED4 research dataset
+        </a>
+    </details>
+</div>
+
+<button
                                 type="button"
                                 className="hlc-classify"
                                 disabled={!file || loading}

@@ -605,3 +605,47 @@
         justify-self: start;
     }
 }
+.hera-live-classifier .hlc-examples {
+    margin: 18px 0;
+}
+
+.hera-live-classifier .hlc-examples h4 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.hera-live-classifier .hlc-example-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.hera-live-classifier .hlc-example-grid button {
+    background: #f8f3fa;
+    border: 1px solid #e5dce9;
+    border-radius: 10px;
+    padding: 5px;
+    cursor: pointer;
+    color: #58366d;
+    font-size: 12px;
+}
+
+.hera-live-classifier .hlc-example-grid button:hover {
+    border-color: #79528e;
+}
+
+.hera-live-classifier .hlc-example-grid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    border-radius: 6px;
+    margin-bottom: 5px;
+}
+
+.hera-live-classifier .hlc-example-credits {
+    margin-top: 6px;
+    font-size: 11px;
+    color: #706477;
+}
