@@ -1,6 +1,7 @@
 
 import { ArrowRight, Code, ShieldCheck } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
+import ExtendedResearch from '../components/research/ExtendedResearch'
 
 import ResearchHeader from '../components/research/ResearchHeader'
 import ResearchOverview from '../components/research/ResearchOverview'
@@ -25,7 +26,7 @@ const additionalLimitations = [
   'Calibration improvements on the held-out test set were statistically inconclusive.',
 ]
 
-export default function ScientificResearch() {
+function OriginalResearch() {
   return (
     <main className="min-h-screen bg-[#171522] text-white">
 
@@ -159,5 +160,46 @@ export default function ScientificResearch() {
       </div>
 
     </main>
+  )
+}
+
+
+export default function ScientificResearch() {
+  const [params] = useSearchParams()
+  const extended = params.get('view') === 'extended'
+
+  const active = 'border-[#b9a5d8] bg-[#b9a5d8]/10 text-[#b9a5d8]'
+  const inactive = 'border-transparent text-[#b8b1c4] hover:text-white'
+
+  return (
+    <div className="min-h-screen bg-[#171522] text-white">
+      <nav
+        aria-label="Research sections"
+        className="border-b border-white/10 bg-[#211e2d]"
+      >
+        <div className="mx-auto flex max-w-7xl gap-3 px-4 py-4 md:px-6">
+          <Link
+            to="/research"
+            aria-current={!extended ? 'page' : undefined}
+            className={`rounded-xl border px-5 py-3 text-sm font-semibold ${
+              !extended ? active : inactive
+            }`}
+          >
+            Original Research
+          </Link>
+          <Link
+            to="/research?view=extended"
+            aria-current={extended ? 'page' : undefined}
+            className={`rounded-xl border px-5 py-3 text-sm font-semibold ${
+              extended ? active : inactive
+            }`}
+          >
+            Extended Research
+          </Link>
+        </div>
+      </nav>
+
+      {extended ? <ExtendedResearch /> : <OriginalResearch />}
+    </div>
   )
 }
