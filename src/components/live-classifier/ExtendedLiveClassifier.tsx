@@ -139,13 +139,13 @@ export default function ExtendedLiveClassifier() {
                     </div>
                     {samples.length>0 && <div className="mt-5">
                         <h4 className="text-sm font-semibold text-[#b8b1c4]">Kromp research examples</h4>
-    <p className="mt-2 text-xs leading-relaxed text-[#b8b1c4]">
+    <details className="mt-3 text-xs text-[#b8b1c4]"><summary className="cursor-pointer">Image credits</summary><p className="mt-2 text-xs leading-relaxed text-[#b8b1c4]">
       Images from Kromp et al. (2023),
       <a className="ml-1 underline" href="https://doi.org/10.6084/m9.figshare.20123153.v3" target="_blank" rel="noreferrer">dataset v3</a>,
       licensed under
       <a className="ml-1 underline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>.
       Images selected, renamed and converted to RGB.
-    </p>
+    </p></details>
                         <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">{samples.filter(s => !s.recordedOutcome).map(s=>
                             <button key={s.url} disabled={loading} onClick={()=>void sample(s)} className="overflow-hidden rounded-lg border border-white/10 bg-[#171522] p-1 hover:border-[#83c5b9]">
                                 <img src={s.url} alt={s.label} className="aspect-square w-full object-contain"/><span className="text-xs text-[#b8b1c4]">{s.label}</span>
