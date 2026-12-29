@@ -111,6 +111,15 @@ export default function ResearchStudio() {
 
       <StudioHeader />
 
+      {/* LIVE CLASSIFICATION WORKSPACE */}
+
+        <div
+          id="live-classification"
+          className="mx-auto max-w-7xl scroll-mt-28 px-4 md:px-6"
+        >
+          <LiveClassifier />
+        </div>
+
       <ResearchMetrics />
 
       {/* RESEARCH PIPELINE */}
@@ -281,14 +290,7 @@ export default function ResearchStudio() {
 
       </section>
 
-      {/* LIVE CLASSIFICATION WORKSPACE */}
 
-        <div
-          id="live-classification"
-          className="mx-auto max-w-7xl scroll-mt-28 px-4 md:px-6"
-        >
-          <LiveClassifier />
-        </div>
 
         {/* SCIENTIFIC LIMITATIONS */}
 
